@@ -1,9 +1,18 @@
 import axios from 'axios';
 
-// The URL must match your Spring Boot port (8080)
-const API_BASE_URL = "http://localhost:8080/students";
+// Backend URL (Spring Boot running on 8081)
+const API_BASE_URL = "http://localhost:8081/students";
 
+// GET all students
 export const getStudents = () => axios.get(API_BASE_URL);
+
+// ADD new student
 export const addStudent = (studentData) => axios.post(API_BASE_URL, studentData);
-export const updateStudent = (id, studentData) => axios.put(`${API_BASE_URL}/${id}`, studentData);
-export const deleteStudent = (id) => axios.delete(`${API_URL}/${id}`);
+
+// UPDATE student
+export const updateStudent = (id, studentData) => 
+    axios.put(`${API_BASE_URL}/${id}`, studentData);
+
+// DELETE student
+export const deleteStudent = (id) => 
+    axios.delete(`${API_BASE_URL}/${id}`);
